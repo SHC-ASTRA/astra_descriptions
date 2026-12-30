@@ -1,0 +1,779 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version:   Build Version: 1.6.9612.1828
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="core_swerve_description">
+  <link
+    name="base_link">
+    <!-- <inertial>
+      <origin
+        xyz="-0.0189462119748648 0.00325672846419156 0.0498759375870721"
+        rpy="0 0 0" />
+      <mass
+        value="6.67490618971345" />
+      <inertia
+        ixx="0.119531731728213"
+        ixy="-0.000165427110543777"
+        ixz="-0.0117481743540151"
+        iyy="0.244037338313709"
+        iyz="-9.64802262984779E-06"
+        izz="0.352355813904512" />
+    </inertial> -->
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <!-- <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.894117647058823 0.894117647058823 0.894117647058823 1" />
+      </material> -->
+    </visual>
+    <!-- <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/base_link.STL" />
+      </geometry>
+    </collision> -->
+  </link>
+  <link
+    name="base_footprint">
+    <!-- <inertial>
+      <origin
+        xyz="-0.0189462119748646 0.00325672846419156 0.0498759375870719"
+        rpy="0 0 0" />
+      <mass
+        value="6.67490618971345" />
+      <inertia
+        ixx="0.119531731728213"
+        ixy="-0.000165427110543772"
+        ixz="-0.0117481743540151"
+        iyy="0.244037338313709"
+        iyz="-9.64802262984725E-06"
+        izz="0.352355813904511" />
+    </inertial> -->
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <!-- <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/base_footprint.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.894117647058823 0.894117647058823 0.894117647058823 1" />
+      </material> -->
+    </visual>
+    <!-- <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/base_footprint.STL" />
+      </geometry>
+    </collision> -->
+  </link>
+  <joint
+    name="base_footprint_joint"
+    type="fixed">
+    <origin
+      xyz="0 0 -0.15"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="base_footprint" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="chassis_link">
+    <inertial>
+      <origin
+        xyz="-0.0102279019305921 5.11447612956406E-05 0.0519966349457277"
+        rpy="0 0 0" />
+      <mass
+        value="7.76336825649961" />
+      <inertia
+        ixx="0.120951973925302"
+        ixy="-7.38687570557402E-05"
+        ixz="-0.0117463356602409"
+        iyy="0.24567934233509"
+        iyz="-4.98029567586707E-06"
+        izz="0.353536275798428" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/chassis_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.15 0.15 0.15 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/chassis_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="chassis_joint"
+    type="fixed">
+    <origin
+      xyz="0 0 0.2"
+      rpy="0 0 3.14159" />
+    <parent
+      link="base_link" />
+    <child
+      link="chassis_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="averaging_bar_link">
+    <inertial>
+      <origin
+        xyz="1.01696429055664E-13 0.0189947602042659 0.0114300000000009"
+        rpy="0 0 0" />
+      <mass
+        value="0.309435285487953" />
+      <inertia
+        ixx="0.000276688134622093"
+        ixy="6.04950437054633E-14"
+        ixz="3.58638041912622E-17"
+        iyy="0.0116908108363429"
+        iyz="-1.22347244281762E-17"
+        izz="0.0119466909277761" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/averaging_bar_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.9 0.9 0.9 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/averaging_bar_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="averaging_bar_joint"
+    type="revolute">
+    <origin
+      xyz="0.31367 0 0.092762"
+      rpy="1.5204 0 1.5708" />
+    <parent
+      link="chassis_link" />
+    <child
+      link="averaging_bar_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+    <mimic
+      joint="left_suspension_joint"
+      multiplier="-1"
+      offset="0" />
+  </joint>
+  <link
+    name="left_suspension_member_link">
+    <inertial>
+      <origin
+        xyz="6.9063E-05 0.01744 0.18363"
+        rpy="0 0 0" />
+      <mass
+        value="1.2193" />
+      <inertia
+        ixx="0.00070313"
+        ixy="-3.0118E-12"
+        ixz="-5.2638E-11"
+        iyy="0.0024397"
+        iyz="-2.0464E-06"
+        izz="0.001946" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/left_suspension_member_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.35 0.35 0.35 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/left_suspension_member_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_suspension_joint"
+    type="revolute">
+    <origin
+      xyz="-0.021887 -0.19985 0.075955"
+      rpy="1.5708 0 0" />
+    <parent
+      link="chassis_link" />
+    <child
+      link="left_suspension_member_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="fl_swerve_link">
+    <inertial>
+      <origin
+        xyz="0.0912804950845423 -0.028171527077556 0.20769865550499"
+        rpy="0 0 0" />
+      <mass
+        value="0.441444587522043" />
+      <inertia
+        ixx="0.000311661211670011"
+        ixy="3.81632009592542E-08"
+        ixz="-7.57297096982625E-06"
+        iyy="0.000227691580300842"
+        iyz="1.30242674528206E-06"
+        izz="0.000272709454471595" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/fl_swerve_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.8 0.8 0.8 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/fl_swerve_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="fl_swerve_joint"
+    type="revolute">
+    <origin
+      xyz="-0.429437237788647 -0.00952500005824275 0.205519014845697"
+      rpy="-1.52050169857079 1.57079628464805 -3.09129802538938" />
+    <parent
+      link="left_suspension_member_link" />
+    <child
+      link="fl_swerve_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.5708"
+      upper="1.5708"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="fl_wheel_link">
+    <inertial>
+      <origin
+        xyz="2.57179491152115E-05 -2.9495682263958E-05 -0.00977486597911703"
+        rpy="0 0 0" />
+      <mass
+        value="2.70092569855231" />
+      <inertia
+        ixx="0.0328120480761371"
+        ixy="-1.13233218974716E-08"
+        ixz="1.65201536540981E-08"
+        iyy="0.0328120523894551"
+        iyz="3.70389179638037E-08"
+        izz="0.0608104440524167" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/fl_wheel_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.02 0.02 0.04 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/fl_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="fl_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="0.035858999023695 0 0.244474999923905"
+      rpy="1.57079632891914 0.0504224880705211 1.5707963277037" />
+    <parent
+      link="fl_swerve_link" />
+    <child
+      link="fl_wheel_link" />
+    <axis
+      xyz="0 0 0.999999999999999" />
+  </joint>
+  <link
+    name="bl_swerve_link">
+    <inertial>
+      <origin
+        xyz="0.0912805017022205 -0.0281715174183057 0.207698655694192"
+        rpy="0 0 0" />
+      <mass
+        value="0.441444587522046" />
+      <inertia
+        ixx="0.000311661211696059"
+        ixy="3.81698932640256E-08"
+        ixz="-7.57297099100817E-06"
+        iyy="0.00022769158030651"
+        iyz="1.30242613447583E-06"
+        izz="0.000272709454439876" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/bl_swerve_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.8 0.8 0.8 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/bl_swerve_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="bl_swerve_joint"
+    type="revolute">
+    <origin
+      xyz="0.429592780621788 -0.00952499994176104 0.205575634228187"
+      rpy="1.57079632665934 1.5707963267949 0" />
+    <parent
+      link="left_suspension_member_link" />
+    <child
+      link="bl_swerve_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.5708"
+      upper="1.5708"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="bl_wheel_link">
+    <inertial>
+      <origin
+        xyz="-2.57171629943764E-05 2.94957218635039E-05 -0.00977486598102284"
+        rpy="0 0 0" />
+      <mass
+        value="2.70092569855746" />
+      <inertia
+        ixx="0.032812048076264"
+        ixy="-1.13231032499142E-08"
+        ixz="-1.87716945338422E-08"
+        iyy="0.0328120523893906"
+        iyz="-3.71525436054135E-08"
+        izz="0.0608104440524607" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/bl_wheel_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.02 0.02 0.04 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/bl_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="bl_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="0.0358590039349678 0 0.244475000000009"
+      rpy="-1.57079632679489 -0.0504224879112764 -1.57079632679498" />
+    <parent
+      link="bl_swerve_link" />
+    <child
+      link="bl_wheel_link" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="right_suspension_member_link">
+    <inertial>
+      <origin
+        xyz="6.9063E-05 0.01744 0.18363"
+        rpy="0 0 0" />
+      <mass
+        value="1.2193" />
+      <inertia
+        ixx="0.00070313"
+        ixy="-1.8337E-11"
+        ixz="-5.2727E-11"
+        iyy="0.0024397"
+        iyz="-2.0464E-06"
+        izz="0.001946" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/right_suspension_member_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.35 0.35 0.35 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/right_suspension_member_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_suspension_joint"
+    type="revolute">
+    <origin
+      xyz="-0.021887 0.19985 0.075955"
+      rpy="1.5708 -2.7122E-05 -3.1416" />
+    <parent
+      link="chassis_link" />
+    <child
+      link="right_suspension_member_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+    <mimic
+      joint="left_suspension_joint"
+      multiplier="1"
+      offset="0" />
+  </joint>
+  <link
+    name="fr_swerve_link">
+    <inertial>
+      <origin
+        xyz="-0.0281715171416401 -0.0912805016418714 0.207698655089402"
+        rpy="0 0 0" />
+      <mass
+        value="0.441444590133638" />
+      <inertia
+        ixx="0.000227691581309463"
+        ixy="-3.81696978778846E-08"
+        ixz="1.30242615757704E-06"
+        iyy="0.00031166121479579"
+        iyz="7.57297099977771E-06"
+        izz="0.000272709456405835" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/fr_swerve_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.8 0.8 0.8 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/fr_swerve_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="fr_swerve_joint"
+    type="revolute">
+    <origin
+      xyz="0.429592780620496 -0.00952500000000156 0.205575634228186"
+      rpy="1.5707963267949 0 0" />
+    <parent
+      link="right_suspension_member_link" />
+    <child
+      link="fr_swerve_link" />
+    <axis
+      xyz="-2.71216289356099E-05 0 0.999999999632209" />
+    <limit
+      lower="-1.5708"
+      upper="1.5708"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="fr_wheel_link">
+    <inertial>
+      <origin
+        xyz="2.26086144214932E-05 -3.19238392291199E-05 -0.00977486548664808"
+        rpy="0 0 0" />
+      <mass
+        value="2.70092625959441" />
+      <inertia
+        ixx="0.0328120473516309"
+        ixy="-1.06534247857703E-08"
+        ixz="1.97901575064784E-08"
+        iyy="0.0328120561094958"
+        iyz="3.57151118073767E-08"
+        izz="0.0608104511347891" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/fr_wheel_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.02 0.02 0.04 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/fr_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="fr_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="0 -0.0358590039349675 0.244475000000009"
+      rpy="1.5707963267949 -0.0504496098577222 0" />
+    <parent
+      link="fr_swerve_link" />
+    <child
+      link="fr_wheel_link" />
+    <axis
+      xyz="0 0 0.999999999999997" />
+  </joint>
+  <link
+    name="br_swerve_link">
+    <inertial>
+      <origin
+        xyz="0.0912804941426679 -0.0281715268219027 0.207698655284762"
+        rpy="0 0 0" />
+      <mass
+        value="0.441444590133643" />
+      <inertia
+        ixx="0.00031166121483403"
+        ixy="3.81630008004443E-08"
+        ixz="-7.57297081327201E-06"
+        iyy="0.000227691581303536"
+        iyz="1.30242676399423E-06"
+        izz="0.000272709456373541" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/br_swerve_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.8 0.8 0.8 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/br_swerve_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="br_swerve_joint"
+    type="revolute">
+    <origin
+      xyz="-0.429437237789939 -0.00952500000002376 0.205519014845697"
+      rpy="-1.62111787317799 1.57079628737013 3.09127110714857" />
+    <parent
+      link="right_suspension_member_link" />
+    <child
+      link="br_swerve_link" />
+    <axis
+      xyz="0 -2.71215707979069E-05 0.99999999963221" />
+    <limit
+      lower="-1.5708"
+      upper="1.5708"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="br_wheel_link">
+    <inertial>
+      <origin
+        xyz="2.2608612309627E-05 -3.19238421737644E-05 -0.00977486548814466"
+        rpy="0 0 0" />
+      <mass
+        value="2.70092625969775" />
+      <inertia
+        ixx="0.032812047353282"
+        ixy="-1.06541010533286E-08"
+        ixz="1.97898203987924E-08"
+        iyy="0.0328120561102124"
+        iyz="3.57144557733327E-08"
+        izz="0.0608104511365133" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/br_wheel_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.02 0.02 0.04 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://core_swerve_description/meshes/br_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="br_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="0.0358589979860864 0 0.244475000076099"
+      rpy="1.5707963246695 -0.0504496097996094 1.57079632770382" />
+    <parent
+      link="br_swerve_link" />
+    <child
+      link="br_wheel_link" />
+    <axis
+      xyz="0 0 0.999999999999999" />
+  </joint>
+</robot>

@@ -1,0 +1,1 @@
+controller_joint_names: ['', 'averaging_bar_joint', 'left_suspension_joint', 'lf_swerve_joint', 'lf_wheel_joint', 'lb_swerve_joint', 'lb_wheel_joint', 'right_suspension_joint', 'rf_swerve_joint', 'rf_wheel_joint', 'rb_swerve_joint', 'rb_wheel_joint', ]
